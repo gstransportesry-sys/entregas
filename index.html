@@ -1,54 +1,83 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
+<html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>GS Transportes · Entregas da semana</title>
+<title>GS Transportes · Lançar entregas da semana</title>
 <style>
-:root{--g:#1f6f4a;--gd:#15523a;--bg:#f3f6f4;--tx:#1d2b36;--mu:#5d6b75;--ln:#d5ded9;--er:#b3261e}
+:root{--a:#002985;--y:#ffe700;--bg:#f2f4fa;--tx:#14213d;--mu:#5b6478;--ln:#d9deeb;--er:#b3261e;--ok:#146c43}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
-header{background:var(--g);color:#fff;padding:16px}
-header h1{margin:0;font-size:19px}
-header p{margin:4px 0 0;font-size:14px;opacity:.9}
-main{max-width:640px;margin:0 auto;padding:14px}
-.card{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:12px}
-.card h2{margin:0 0 8px;font-size:16px}
-label{display:block;font-size:13px;color:var(--mu);margin:0 0 3px}
-select,input{width:100%;font:inherit;padding:11px;border:1px solid var(--ln);border-radius:8px;background:#fff;color:var(--tx)}
-.dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;align-items:end}
-.dia .nm{grid-column:1/-1;font-weight:700}
-.dia .nm small{font-weight:400;color:var(--mu)}
-button{width:100%;font:inherit;font-weight:700;padding:15px;border:0;border-radius:10px;background:var(--g);color:#fff;cursor:pointer}
-button:disabled{opacity:.6}
-.msg{padding:12px;border-radius:10px;margin-bottom:12px;font-size:15px}
+body{margin:0;font:17px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:#fff;border-bottom:5px solid var(--y);padding:10px 16px;text-align:center}
+header img{height:72px;display:block;margin:0 auto}
+.loja{background:var(--a);color:#fff;text-align:center;padding:10px 14px;font-size:18px}
+.loja b{color:var(--y)}
+main{max-width:620px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:14px}
+.passo{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:19px;font-weight:700;color:var(--a)}
+.passo i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--a);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:17px}
+.hint{font-size:14.5px;color:var(--mu);margin:6px 0 0}
+select{width:100%;font:inherit;padding:13px;border:2px solid var(--ln);border-radius:10px;background:#fff;color:var(--tx)}
+details summary{cursor:pointer;font-weight:700;color:var(--a)}
+details ol{margin:8px 0 0;padding-left:20px;font-size:15.5px}
+details li{margin:4px 0}
+.ex{background:#fffbe0;border:1px solid #efe08a;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:15px}
+.dia{border:2px solid var(--ln);border-radius:12px;padding:10px;margin-bottom:10px;background:#fff}
+.dia.on{border-color:var(--a);background:#f5f8ff}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.dh b{font-size:18px}.dh small{color:var(--mu);font-size:14px;margin-left:4px;font-weight:400}
+.tot{font-size:14px;font-weight:700;color:var(--a);background:#e6ecff;border-radius:20px;padding:3px 10px}
+.tot.z{color:var(--mu);background:#eef0f5;font-weight:400}
+.f{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #eef0f5}
+.f:first-of-type{border-top:0}
+.f .n{flex:1;line-height:1.2}.f .n b{display:block;font-size:16px}.f .n span{font-size:13px;color:var(--mu)}
+.st{display:flex;align-items:center;gap:6px}
+.st button{width:44px;height:44px;border-radius:10px;border:2px solid var(--a);background:#fff;color:var(--a);font-size:26px;font-weight:700;line-height:1;padding:0;cursor:pointer}
+.st button:active{background:var(--y)}
+.st input{width:62px;height:44px;text-align:center;font:700 20px system-ui;border:2px solid var(--ln);border-radius:10px;padding:0}
+.km{margin-top:6px;padding:8px;background:#fffbe0;border:1px solid #efe08a;border-radius:10px;font-size:14.5px}
+.km input{width:100%;font:inherit;padding:10px;border:2px solid var(--ln);border-radius:8px;margin-top:4px}
+.resumo{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:17px}
+.resumo .t{font-weight:700;border-top:2px solid var(--a);padding-top:6px;margin-top:4px}
+#env{width:100%;font:inherit;font-weight:800;font-size:19px;padding:17px;border:0;border-radius:12px;background:var(--a);color:#fff;cursor:pointer;box-shadow:0 3px 0 var(--y)}
+#env:disabled{opacity:.6}
+.msg{padding:12px;border-radius:10px;margin-bottom:12px;font-size:16px}
 .ok{background:#e1f3e8;border:1px solid #a9d8bd}
 .er{background:#fde4e1;border:1px solid #f0b1ab;color:var(--er)}
 .wr{background:#fff4d6;border:1px solid #ecd58a}
-.hint{font-size:13px;color:var(--mu)}
-table{width:100%;border-collapse:collapse;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 td,th{padding:5px 4px;border-bottom:1px solid var(--ln);text-align:right}
 td:first-child,th:first-child{text-align:left}
-</style>
-</head>
-<body>
-<header><h1>GS Transportes · Entregas da semana</h1><p id="loja"></p></header>
+footer{text-align:center;color:var(--mu);font-size:13px;padding:6px 14px 24px}
+</style></head><body>
+<header><img alt="GS Transportes" src="data:image/png;base64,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"></header>
+<div class="loja">Loja: <b id="loja"></b></div>
 <main>
 <div id="aviso"></div>
 <div id="app" hidden>
- <div class="card"><label for="sem">Semana</label><select id="sem"></select>
-  <p class="hint" style="margin:8px 0 0">Preencha só os dias em que teve entrega. Pode voltar neste mesmo link e enviar de novo para corrigir: o que foi enviado antes é atualizado, não duplica.</p></div>
+ <div class="card">
+  <details><summary>📖 Como preencher (toque para ler)</summary>
+   <ol><li>Escolha a <b>semana</b>.</li>
+   <li>Em cada dia que teve entrega, toque no <b>+</b> para somar ou digite o número.</li>
+   <li>Dia sem entrega: <b>deixe em branco</b>.</li>
+   <li>Confira o <b>resumo</b> no final e toque em <b>ENVIAR</b>.</li></ol>
+   <div class="ex"><b>Exemplo:</b> na segunda foram 9 urbanas, 0 rurais e 1 do tipo 3 de 26 km. Coloque 9 em Urbanas e 1 em Tipo 3, e escreva <b>26</b> no campo do KM.</div>
+   <p class="hint">Pode voltar neste mesmo link e enviar de novo para corrigir. O que foi enviado antes é atualizado, não duplica.</p>
+  </details>
+ </div>
+ <div class="card"><p class="passo"><i>1</i>Qual semana?</p><select id="sem"></select></div>
+ <p class="passo" style="margin:4px 2px 8px"><i>2</i>Quantas entregas em cada dia?</p>
  <div id="dias"></div>
- <button id="env" type="button">Salvar entregas</button>
- <p class="hint">KM: preencha só quando tiver entrega do tipo 3. Se for mais de uma, separe por espaço (exemplo: 26 18).</p>
- <div id="res" style="margin-top:12px"></div>
+ <div class="card"><p class="passo"><i>3</i>Confira e envie</p><div class="resumo" id="resumo"></div>
+  <p class="hint" style="margin-bottom:12px">Se estiver certo, toque no botão azul.</p>
+  <button id="env" type="button">ENVIAR ENTREGAS</button>
+  <div id="res" style="margin-top:12px"></div></div>
 </div>
 </main>
+<footer>GS Transportes · Serviço de Entrega Rápida</footer>
 <script>
-// ===== CONFIGURACAO (preencher uma vez) =====
+// ===== CONFIGURACAO =====
 var APPS_URL = "https://script.google.com/macros/s/AKfycbyuNZlFHl0UY8GgqBVFhvqFSook-INzBNJvjXq_AkgJ_FCKJ07TKuy17QMVB9RhNDnekQ/exec";
-// ============================================
+// ========================
 var LOJAS={flor:["Florestópolis",0],bela:["Bela Vista do Paraíso",0],ser1:["Sertanópolis · loja 1",0],ser2:["Sertanópolis · loja 2",0],pm1:["Primeiro de Maio · loja 1",1],pm2:["Primeiro de Maio · loja 2",1],pore:["Porecatu",0]};
 var DN=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
 var q=new URLSearchParams(location.search),loja=q.get("loja")||"",tk=q.get("k")||"";
@@ -56,50 +85,59 @@ function $(i){return document.getElementById(i)}
 function p2(n){return (n<10?"0":"")+n}
 function iso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
 function br(s){return s.slice(8,10)+"/"+s.slice(5,7)}
-function addD(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);return x}
+function addD(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function seg(d){var w=(d.getDay()+6)%7;return addD(d,-w)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var L=LOJAS[loja];
 if(!L||!tk){$("aviso").innerHTML='<div class="msg er"><b>Link incompleto.</b> Peça à GS Transportes o link da sua loja.</div>'}
 else{
  $("loja").textContent=L[0];$("app").hidden=false;
+ var CAMPOS=[["urb","Urbanas","Dentro da cidade"],["rur","Rurais","Zona rural"]];
+ if(L[1])CAMPOS.push(["ilha","Ilha","Entregas na ilha"]);
+ CAMPOS.push(["t3","Tipo 3","Entrega longe (informe o KM abaixo)"]);
  var hoje=seg(new Date()),ops=[hoje,addD(hoje,-7),addD(hoje,-14)];
  $("sem").innerHTML=ops.map(function(a,i){return '<option value="'+iso(a)+'">'+(i==0?"Esta semana":i==1?"Semana passada":"Duas semanas atrás")+" · "+br(iso(a))+" a "+br(iso(addD(a,6)))+'</option>'}).join("");
- function build(){var w=$("sem").value,a=new Date(w+"T12:00:00"),h="",sv={};
-  try{sv=JSON.parse(localStorage.getItem("gs_"+loja+"_"+w)||"{}")}catch(e){}
-  for(var i=0;i<7;i++){var d=iso(addD(a,i)),v=sv[d]||{};
-   h+='<div class="card"><div class="dia" data-d="'+d+'"><div class="nm">'+DN[i]+' <small>'+br(d)+'</small></div>'+
-   '<div><label>Urbanas</label><input data-f="urb" type="number" inputmode="numeric" min="0" max="400" value="'+esc(v.urb==null?"":v.urb)+'"></div>'+
-   '<div><label>Rurais</label><input data-f="rur" type="number" inputmode="numeric" min="0" max="400" value="'+esc(v.rur==null?"":v.rur)+'"></div>'+
-   (L[1]?'<div><label>Ilha</label><input data-f="ilha" type="number" inputmode="numeric" min="0" max="400" value="'+esc(v.ilha==null?"":v.ilha)+'"></div>':'')+
-   '<div><label>Tipo 3</label><input data-f="t3" type="number" inputmode="numeric" min="0" max="400" value="'+esc(v.t3==null?"":v.t3)+'"></div>'+
-   '<div><label>KM do tipo 3</label><input data-f="km" type="text" inputmode="decimal" placeholder="opcional" value="'+esc(v.km||"")+'"></div>'+
-   '</div></div>'}
-  $("dias").innerHTML=h;$("res").innerHTML=""}
- function coleta(){var out=[],sv={};
-  [].forEach.call(document.querySelectorAll(".dia"),function(el){var d=el.dataset.d,o={dia:d},any=false;
-   [].forEach.call(el.querySelectorAll("input"),function(inp){var f=inp.dataset.f,v=inp.value.trim();if(v!==""){any=true}o[f]=v});
-   if(any){out.push(o);sv[d]=o}});
-  return{out:out,sv:sv}}
+ var ST={};
+ function key(){return "gs_"+loja+"_"+$("sem").value}
+ function load(){try{ST=JSON.parse(localStorage.getItem(key())||"{}")}catch(e){ST={}}}
+ function save(){try{localStorage.setItem(key(),JSON.stringify(ST))}catch(e){}}
+ function num(v){var n=parseInt(v,10);return isNaN(n)?0:n}
+ function diaTot(d){var s=ST[d]||{},t=0;["urb","rur","ilha","t3"].forEach(function(f){t+=num(s[f])});return t}
+ function build(){load();var a=new Date($("sem").value+"T12:00:00"),h="";
+  for(var i=0;i<7;i++){var d=iso(addD(a,i)),v=ST[d]||{},t=diaTot(d);
+   h+='<div class="dia'+(t?" on":"")+'" data-d="'+d+'"><div class="dh"><div><b>'+DN[i]+'</b><small>'+br(d)+'</small></div><span class="tot'+(t?"":" z")+'">'+(t?t+" entrega"+(t>1?"s":""):"sem entregas")+'</span></div>';
+   CAMPOS.forEach(function(c){var val=v[c[0]]==null?"":v[c[0]];
+    h+='<div class="f"><div class="n"><b>'+c[1]+'</b><span>'+c[2]+'</span></div><div class="st"><button type="button" data-a="-" data-f="'+c[0]+'" aria-label="menos">−</button><input data-f="'+c[0]+'" type="number" inputmode="numeric" min="0" max="400" placeholder="0" value="'+esc(val)+'"><button type="button" data-a="+" data-f="'+c[0]+'" aria-label="mais">+</button></div></div>'});
+   if(num(v.t3)>0)h+='<div class="km"><b>KM do tipo 3</b> (um número por entrega, separados por espaço. Ex.: 26 18)<input data-f="km" type="text" inputmode="decimal" placeholder="ex.: 26" value="'+esc(v.km||"")+'"></div>';
+   h+='</div>'}
+  $("dias").innerHTML=h;$("res").innerHTML="";resumo()}
+ function resumo(){var t={urb:0,rur:0,ilha:0,t3:0};Object.keys(ST).forEach(function(d){var s=ST[d];for(var f in t)t[f]+=num(s[f])});
+  var h="",tot=0;CAMPOS.forEach(function(c){h+='<div>'+c[1]+'</div><div><b>'+t[c[0]]+'</b></div>';tot+=t[c[0]]});
+  $("resumo").innerHTML=h+'<div class="t">Total da semana</div><div class="t">'+tot+'</div>'}
+ function upd(card){var d=card.dataset.d,t=diaTot(d),el=card.querySelector(".tot");
+  card.className="dia"+(t?" on":"");el.className="tot"+(t?"":" z");el.textContent=t?t+" entrega"+(t>1?"s":""):"sem entregas"}
+ function setv(card,f,val){var d=card.dataset.d;ST[d]=ST[d]||{};if(val===""||val==null)delete ST[d][f];else ST[d][f]=val;if(!Object.keys(ST[d]).length)delete ST[d];save();upd(card);resumo()}
+ $("dias").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;var card=b.closest(".dia"),inp=card.querySelector('input[data-f="'+b.dataset.f+'"]');
+  var n=num(inp.value)+(b.dataset.a=="+"?1:-1);if(n<0)n=0;if(n>400)n=400;inp.value=n===0?"":n;setv(card,b.dataset.f,inp.value);
+  if(b.dataset.f=="t3")build()});
+ $("dias").addEventListener("change",function(e){var inp=e.target;if(inp.tagName!="INPUT")return;var card=inp.closest(".dia");setv(card,inp.dataset.f,inp.value.trim());if(inp.dataset.f=="t3")build()});
+ $("dias").addEventListener("input",function(e){var inp=e.target;if(inp.tagName!="INPUT"||inp.dataset.f=="t3")return;setv(inp.closest(".dia"),inp.dataset.f,inp.value.trim())});
  $("sem").onchange=build;build();
- $("dias").addEventListener("input",function(){var c=coleta();try{localStorage.setItem("gs_"+loja+"_"+$("sem").value,JSON.stringify(c.sv))}catch(e){}});
- $("env").onclick=async function(){
-  var c=coleta(),r=$("res");
-  if(!c.out.length){r.innerHTML='<div class="msg wr">Preencha pelo menos um dia antes de salvar.</div>';return}
-  for(var i=0;i<c.out.length;i++){var o=c.out[i];["urb","rur","ilha","t3"].forEach(function(f){if(o[f]!=null&&o[f]!==""&&!(Number(o[f])>=0&&Number(o[f])<=400)){o.__bad=1}});
-   if(o.__bad){r.innerHTML='<div class="msg er">Confira os números do dia '+br(o.dia)+': use só números de 0 a 400.</div>';return}}
+ $("env").onclick=async function(){var r=$("res"),out=[];
+  Object.keys(ST).sort().forEach(function(d){var o={dia:d},s=ST[d];["urb","rur","ilha","t3","km"].forEach(function(f){if(s[f]!=null&&s[f]!=="")o[f]=s[f]});if(diaTot(d)>0||o.km)out.push(o)});
+  if(!out.length){r.innerHTML='<div class="msg wr">Preencha pelo menos um dia antes de enviar.</div>';return}
+  for(var i=0;i<out.length;i++){var o=out[i],bad=0;["urb","rur","ilha","t3"].forEach(function(f){if(o[f]!=null&&!(Number(o[f])>=0&&Number(o[f])<=400))bad=1});
+   if(bad){r.innerHTML='<div class="msg er">Confira os números do dia '+br(o.dia)+': use só de 0 a 400.</div>';return}
+   if(num(o.t3)>0&&!o.km){r.innerHTML='<div class="msg wr">No dia '+br(o.dia)+' tem entrega do <b>Tipo 3</b>. Escreva o <b>KM</b> dela no campo amarelo.</div>';return}}
   if(APPS_URL.indexOf("COLE_AQUI")===0){r.innerHTML='<div class="msg er">Este link ainda não foi ligado ao sistema. Avise a GS Transportes.</div>';return}
   var b=$("env");b.disabled=true;b.textContent="Enviando...";r.innerHTML="";
-  var body=JSON.stringify({loja:loja,k:tk,semana:$("sem").value,dias:c.out});
-  var conf=false,erro="";
+  var body=JSON.stringify({loja:loja,k:tk,semana:$("sem").value,dias:out}),conf=false,erro="";
   try{var resp=await fetch(APPS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body});var j=await resp.json();if(j.ok)conf=true;else erro=j.erro||"erro"}
   catch(e){try{await fetch(APPS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body});conf="sem"}catch(e2){erro="sem conexão"}}
-  b.disabled=false;b.textContent="Salvar entregas";
-  if(conf){var t='<table><tr><th>Dia</th><th>Urb.</th><th>Rur.</th>'+(L[1]?'<th>Ilha</th>':'')+'<th>Tipo 3</th><th>KM</th></tr>'+c.out.map(function(o){return '<tr><td>'+br(o.dia)+'</td><td>'+esc(o.urb||0)+'</td><td>'+esc(o.rur||0)+'</td>'+(L[1]?'<td>'+esc(o.ilha||0)+'</td>':'')+'<td>'+esc(o.t3||0)+'</td><td>'+esc(o.km||"")+'</td></tr>'}).join("")+'</table>';
-   r.innerHTML='<div class="msg ok"><b>Entregas salvas. Obrigado!</b>'+(conf=="sem"?'<br><small>O envio foi feito, mas não deu para confirmar o recebimento. Se quiser ter certeza, avise a GS Transportes.</small>':'')+'<br><br>'+t+'</div>'}
-  else{r.innerHTML='<div class="msg er"><b>Não salvou.</b> '+(erro=="link invalido"?"Este link não é válido. Peça o link certo da sua loja.":"Verifique a internet e tente de novo.")+'</div>'}
+  b.disabled=false;b.textContent="ENVIAR ENTREGAS";
+  if(conf){var t='<table><tr><th>Dia</th>'+CAMPOS.map(function(c){return '<th>'+c[1]+'</th>'}).join("")+'</tr>'+out.map(function(o){return '<tr><td>'+br(o.dia)+'</td>'+CAMPOS.map(function(c){return '<td>'+esc(o[c[0]]||0)+'</td>'}).join("")+'</tr>'}).join("")+'</table>';
+   r.innerHTML='<div class="msg ok"><b>✅ Entregas enviadas. Obrigado!</b>'+(conf=="sem"?'<br><small>O envio foi feito, mas não deu para confirmar o recebimento. Se quiser ter certeza, avise a GS Transportes.</small>':'')+'<br>Você já pode fechar esta página.'+t+'</div>'}
+  else{r.innerHTML='<div class="msg er"><b>Não enviou.</b> '+(erro=="link invalido"?"Este link não é válido. Peça o link certo da sua loja.":"Verifique a internet e toque em enviar de novo. O que você preencheu continua aqui.")+'</div>'}
  };
 }
-</script>
-</body>
-</html>
+</script></body></html>
